@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary": "#e3c2ff",
+                        "surface-container-high": "#272a31",
+                        "on-surface-variant": "#d0c5af",
+                        "on-tertiary-container": "#602397",
+                        "on-tertiary-fixed": "#2c0050",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-tint": "#e9c349",
+                        "inverse-on-surface": "#2e3037",
+                        "surface-container": "#1d2026",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary": "#2f3131",
+                        "on-primary-container": "#554300",
+                        "on-primary": "#3c2f00",
+                        "surface-bright": "#363940",
+                        "surface": "#10131a",
+                        "on-primary-fixed": "#241a00",
+                        "error-container": "#93000a",
+                        "tertiary-fixed-dim": "#ddb7ff",
+                        "on-surface": "#e1e2eb",
+                        "on-secondary-container": "#b8b8b8",
+                        "on-error-container": "#ffdad6",
+                        "secondary-container": "#484949",
+                        "on-tertiary": "#4a0080",
+                        "error": "#ffb4ab",
+                        "tertiary-fixed": "#f0dbff",
+                        "secondary-fixed": "#e3e2e2",
+                        "inverse-primary": "#735c00",
+                        "outline-variant": "#4d4635",
+                        "on-primary-fixed-variant": "#574500",
+                        "primary": "#f2ca50",
+                        "primary-fixed-dim": "#e9c349",
+                        "on-error": "#690005",
+                        "on-secondary-fixed-variant": "#464747",
+                        "surface-container-highest": "#32353c",
+                        "primary-fixed": "#ffe088",
+                        "inverse-surface": "#e1e2eb",
+                        "secondary": "#c6c6c6",
+                        "background": "#10131a",
+                        "surface-variant": "#32353c",
+                        "outline": "#99907c",
+                        "primary-container": "#d4af37",
+                        "on-background": "#e1e2eb",
+                        "surface-container-low": "#191c22",
+                        "on-tertiary-fixed-variant": "#622599",
+                        "surface-dim": "#10131a",
+                        "tertiary-container": "#d09eff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "4rem",
+                        "md": "1.5rem",
+                        "gutter": "1.5rem",
+                        "xs": "0.5rem",
+                        "lg": "2.5rem",
+                        "sm": "1rem",
+                        "unit": "4px",
+                        "margin-safe": "3rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Space Grotesk"],
+                        "headline-lg": ["Space Grotesk"],
+                        "label-caps": ["Space Grotesk"],
+                        "body-lg": ["Inter"],
+                        "headline-xl": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["1.5rem", {"lineHeight": "1.3", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-lg": ["2.5rem", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "label-caps": ["0.75rem", {"lineHeight": "1", "letterSpacing": "0.2em", "fontWeight": "600"}],
+                        "body-lg": ["1.125rem", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-xl": ["4rem", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["1rem", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(11, 14, 20, 0.6);
+            backdrop-filter: blur(40px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        .card-gradient-top {
+            background: linear-gradient(to bottom, rgba(227, 194, 255, 0.05), transparent);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .terminal-input {
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            background: transparent;
+            transition: border-color 0.3s ease;
+        }
+        .terminal-input:focus {
+            border-bottom-color: #f2ca50;
+            outline: none;
+        }
+        @keyframes pulse-gold {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+        .cursor-pulse {
+            animation: pulse-gold 1s infinite;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary selection:text-on-primary">
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-8 h-20 bg-[#0B0E14]/60 backdrop-blur-2xl border-b border-[#D4AF37]/20 shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#D4AF37] text-2xl" data-icon="hub">hub</span>
+<h1 class="font-['Space_Grotesk'] tracking-[0.2em] uppercase text-sm font-bold text-[#D4AF37] drop-shadow-[0_0_10px_rgba(212,175,55,0.5)]"> FEDERATION</h1>
+</div>
+<nav class="hidden md:flex gap-8 items-center h-full">
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-400 hover:text-white transition-all duration-500" href="#">Unity Plaza</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-[#D4AF37] border-b-2 border-[#D4AF37] pb-1" href="#">Council Chamber</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-400 hover:text-white transition-all duration-500" href="#">Celestial News</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-400 hover:text-white transition-all duration-500" href="#">Diplomatic Envoy</a>
+</nav>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-[#D4AF37] cursor-pointer" data-icon="language">language</span>
+</div>
+</header>
+<aside class="fixed left-0 top-0 h-full w-80 z-[60] flex flex-col bg-[#0B0E14]/90 backdrop-blur-3xl border-r border-[#D4AF37]/30 shadow-[20px_0_50px_rgba(0,0,0,0.8)] hidden xl:flex">
+<div class="p-8 mt-20 flex flex-col gap-8">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden border border-[#D4AF37]/50">
+<img alt="High Chancellor Profile" class="w-full h-full object-cover" data-alt="portrait of an elegant futuristic leader with luminous skin and silver hair in a dark high-tech environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDq0MMW0ZZe0AIbX54OgDrZ_bDWyOj49ZrJu4nmCrFSd7xkPAix11HreTSvx68Wgx27rpUN4cIdCXu9G7Rs3RGfkVgPbepjuV06gglosV6zCvSWKkWUtwMrFZ1wsjiS5KToUnnYfcSpUcs0TGi85vE7uTXCR0xEbCoUPlfGcqTDz4IkEKUIMU9AykarFc0RNjHVdBY_xCSWrFKbrT2Xk93SVFCtidD3sTRrMBLEZ5Uf6wQSZBE_pdqwXhHBrqOMfWw_eEeFd3vQJzQ0"/>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-primary tracking-tighter">Federation Command</h3>
+<p class="text-xs text-slate-500 uppercase tracking-widest">Sector 001 - Terra</p>
+</div>
+</div>
+<nav class="flex flex-col gap-2">
+<a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-white/5 hover:translate-x-2 transition-transform duration-300 rounded group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="public">public</span>
+<span class="font-label-caps text-label-caps">Unity Plaza</span>
+</a>
+<a class="flex items-center gap-4 p-4 bg-[#D4AF37]/10 text-[#D4AF37] border-r-4 border-[#D4AF37] transition-all duration-300 rounded" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-label-caps text-label-caps">Council Chamber</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-white/5 hover:translate-x-2 transition-transform duration-300 rounded group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="auto_awesome">auto_awesome</span>
+<span class="font-label-caps text-label-caps">Celestial News</span>
+</a>
+<a class="flex items-center gap-4 p-4 text-slate-500 hover:bg-white/5 hover:translate-x-2 transition-transform duration-300 rounded group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary" data-icon="stars">stars</span>
+<span class="font-label-caps text-label-caps">Diplomatic Envoy</span>
+</a>
+</nav>
+<div class="mt-auto pt-8 border-t border-[#D4AF37]/10">
+<div class="flex items-center justify-between">
+<span class="text-[10px] text-slate-500 tracking-[0.2em] uppercase">Status: Secure</span>
+<div class="w-2 h-2 rounded-full bg-primary shadow-[0_0_8px_#D4AF37]"></div>
+</div>
+</div>
+</div>
+</aside>
+<main class="pt-32 pb-20 px-8 xl:ml-80 min-h-screen">
+<section class="max-w-7xl mx-auto mb-16">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-8 border-b border-[#D4AF37]/20 pb-8">
+<div>
+<h2 class="font-headline-xl text-headline-xl text-on-background mb-2">Council Directory</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Visual manifest of high-ranking representatives and spectral dignitaries across the four sovereign quadrants.</p>
+</div>
+<div class="relative w-full md:w-80">
+<input class="terminal-input w-full py-2 font-['Space_Grotesk'] text-sm tracking-widest text-primary placeholder:text-primary/30" placeholder="QUERY DATABASE..." type="text"/>
+<div class="absolute right-0 bottom-3 w-2 h-5 bg-primary cursor-pulse"></div>
+</div>
+</div>
+</section>
+<section class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="glass-panel glow-hover transition-all duration-500 overflow-hidden group">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Arcturian Delegate" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="ethereal being with large blue eyes and translucent skin glowing in a nebula of indigo and gold light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgRvyOcI8bR6eb5062JmFjLYbfX9-QFVG6uj6J2EQv8UQGBnAaLyeq9I0zE-jDnl901sWZo1qLuoRBTYPUwDqcQeY1WpYGtKAEaq6awbQS5BsJ2wpPFAWZh5PnUapc15bPGpS98C3v3xTQWxj7B2GDDGyxVouwmDz8d8Z4WGSYJpnRg6vYaJqx-re1gvxKVdD7R-ZJ7Hm3S-Qfomeoh1MuxO6mBL5sVVpfxm4fAZl76cEvTgW3PSwa23m_I2nyx8GpIUkcLm9TpcU0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-label-caps tracking-[0.2em] uppercase border border-tertiary/30 rounded-full">Science</span>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Kaelen Vox</h3>
+<p class="text-[#D4AF37] font-label-caps text-xs tracking-widest mt-1">Arcturian High Seer</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-500 tracking-widest uppercase mb-1">Sector Status</span>
+<span class="text-primary text-[10px] font-bold tracking-tighter">OPTIMIZED</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed border-l-2 border-[#D4AF37]/20 pl-4">Lead negotiator for the Andromeda-Milky Way bridge project. Specialist in temporal linguistics.</p>
+</div>
+</div>
+<div class="glass-panel glow-hover transition-all duration-500 overflow-hidden group">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Pleiadian Diplomat" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="majestic humanoid with golden flowing hair and luminous jewelry reflecting cosmic starlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFvMKxl763y9EqLtT7D5xKnlhH5m30GRNHLv_7txdapk9QXy38_BXeXoEKnSkczYFhVPxGOH9nbjdajphO95a2hfV7T6rQdiBgsdKJxm50lvdgjuH_7lEuhR6efKqqWp0o9tXt2gl7nACYqGBL3Zsq0P25MB-78ckG0mWKUOtYrWwp3JxWuqIs-hIxGo3Se-cm5inCo9sbbnI04yqzFbAONVy0tJecs2EEjKYjDDdPyq2QHeQTmUKSltBZdzhabIHpNNevUPk35cZ9"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="px-3 py-1 bg-primary/20 text-primary text-[10px] font-label-caps tracking-[0.2em] uppercase border border-primary/30 rounded-full">Command</span>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Lyra Solari</h3>
+<p class="text-[#D4AF37] font-label-caps text-xs tracking-widest mt-1">Pleiadian Ambassador</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-500 tracking-widest uppercase mb-1">Sector Status</span>
+<span class="text-primary text-[10px] font-bold tracking-tighter">STABLE</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed border-l-2 border-[#D4AF37]/20 pl-4">Overseer of the Seven Sisters trade agreement and cultural exchange initiative.</p>
+</div>
+</div>
+<div class="glass-panel glow-hover transition-all duration-500 overflow-hidden group">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Lyran Warrior" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="fierce feline-humanoid hybrid with glowing orange eyes wearing dark metallic ceremonial armor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2s_QuiaYAg3HN9LCdofMnmpnF3Ax61b3hoqnqA3CLlzlQQPcqAuqF4mRamosyuWncZVELeUTbvAmCoatbucEz2ljWGaGLlQU_pJRl9qymE7au5cvZvzea3kMtrmUL7iZrrhQbaSxheHpFC3UhzrxfMTep0tDbl4SFO7wOSZ5kQ4aoXpBRnG4K6T0qDgoz3u_9dpbcwWtQv-sL7ZzywMShZHKjG2-KekGU0GjZsGN_oN_ykAHQvwtbtJy8ETTVk6HQr1hsboB_26Ae"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="px-3 py-1 bg-secondary/20 text-secondary text-[10px] font-label-caps tracking-[0.2em] uppercase border border-secondary/30 rounded-full">Engineering</span>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">General H'Raat</h3>
+<p class="text-[#D4AF37] font-label-caps text-xs tracking-widest mt-1">Lyran Defense Chief</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-500 tracking-widest uppercase mb-1">Sector Status</span>
+<span class="text-error text-[10px] font-bold tracking-tighter">ALERT</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed border-l-2 border-[#D4AF37]/20 pl-4">Chief Strategist for the Dyson Sphere restoration project in the Vega System.</p>
+</div>
+</div>
+<div class="glass-panel glow-hover transition-all duration-500 overflow-hidden group">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Zeta Tech-Priest" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="sleek gray-skinned humanoid with elongated skull and black obsidian-like eyes surrounded by holographic data streams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkAtOmd9NWecrRSzwPdpygh6e7Qy_M6U2noHda2YilX9IolPcEuQ1Us37JhlsSbWeB0tynbBaP20Ufs0ea-xGQpMZviaXABofNNNJbJ_kWWM_mwMfP4Z6v60R-75IxMJcg4fnH2ejeRqYtePPZBarjsbgMHxYOndS3muCRovVGlBFqppE6a-yVDDXm064ioVg5jXdnSKcB-0cG1heVBJh_6TfR26e4vaKc6FfIIyWo_IKNnfUZ7Wkqm0Og89x2IhvAFvRtgoolby6u"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="px-3 py-1 bg-secondary/20 text-secondary text-[10px] font-label-caps tracking-[0.2em] uppercase border border-secondary/30 rounded-full">Engineering</span>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Xylon-4</h3>
+<p class="text-[#D4AF37] font-label-caps text-xs tracking-widest mt-1">Zeta Reticulan Engineer</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-500 tracking-widest uppercase mb-1">Sector Status</span>
+<span class="text-primary text-[10px] font-bold tracking-tighter">SECURE</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed border-l-2 border-[#D4AF37]/20 pl-4">Head of the Neural Grid Interface department. Architect of the Federation Core AI.</p>
+</div>
+</div>
+<div class="glass-panel glow-hover transition-all duration-500 overflow-hidden group">
+<div class="relative h-64 w-full overflow-hidden">
+<img alt="Sirian Oracle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="aquatic-humanoid entity with shimmering blue scales and luminous fins suspended in a bioluminescent liquid chamber" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_ecUce6Ug8CHrN6d51WTHyAArjRJvJHUKGAWY0uUHNww91LtUQbuNrLS3aWIw57SaNIcck4sqvR5cMHn8f6VaDVhCkZ_J1gLpS_7MEdv2nTHgzGej2txnyZZyd96m7ozrqyLQtERCh9h1NKkq12Fj7--6mjO8XZQ8imJlS8kmTdDGTT5lFqQUWqtq8ALAFk84LQi_76qZg7HRJYIMsEvmKbAMmZYpWwFs0HbiUnwHN4MH2CFy7ige8UkLnFK2F_4l5S4UWcoR44EV"/>
+<div class="absolute inset-0 bg-gradient-to-t from-[#0B0E14] via-transparent to-transparent"></div>
+<div class="absolute bottom-4 left-6">
+<span class="px-3 py-1 bg-tertiary/20 text-tertiary text-[10px] font-label-caps tracking-[0.2em] uppercase border border-tertiary/30 rounded-full">Science</span>
+</div>
+</div>
+<div class="p-8 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-background">Oracle Thalassa</h3>
+<p class="text-[#D4AF37] font-label-caps text-xs tracking-widest mt-1">Sirian High Prophet</p>
+</div>
+<div class="flex flex-col items-end">
+<span class="text-[9px] text-slate-500 tracking-widest uppercase mb-1">Sector Status</span>
+<span class="text-primary text-[10px] font-bold tracking-tighter">FLOWING</span>
+</div>
+</div>
+<p class="text-on-surface-variant text-sm leading-relaxed border-l-2 border-[#D4AF37]/20 pl-4">Expert in multi-dimensional hydro-dynamics and gravitational wave forecasting.</p>
+</div>
+</div>
+<div class="glass-panel flex items-center justify-center border-dashed border-[#D4AF37]/30 hover:bg-white/5 transition-colors cursor-pointer group">
+<div class="text-center p-8">
+<span class="material-symbols-outlined text-4xl text-[#D4AF37]/40 group-hover:text-primary transition-colors mb-4" data-icon="person_add">person_add</span>
+<h3 class="font-label-caps text-label-caps text-[#D4AF37]/60 tracking-[0.3em]">Nominate New Representative</h3>
+</div>
+</div>
+</section>
+</main>
+<footer class="w-full py-12 px-8 flex flex-col items-center gap-6 border-t border-white/5 bg-[#0B0E14]">
+<div class="flex gap-8">
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-600 hover:text-white transition-colors duration-500" href="#">Charter of Sentience</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-600 hover:text-white transition-colors duration-500" href="#">Neural Privacy Act</a>
+<a class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-slate-600 hover:text-white transition-colors duration-500" href="#">Contact Command</a>
+</div>
+<p class="font-['Space_Grotesk'] text-[10px] tracking-[0.3em] uppercase text-[#D4AF37]/50">© 3024 Intergalactic Federation. All celestial rights reserved.</p>
+</footer>
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-[#0B0E14]/80 backdrop-blur-xl flex justify-around items-center py-4 border-t border-[#D4AF37]/20">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+<span class="text-[8px] font-label-caps uppercase tracking-tighter">Plaza</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#D4AF37]" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-[8px] font-label-caps uppercase tracking-tighter">Council</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[8px] font-label-caps uppercase tracking-tighter">News</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="stars">stars</span>
+<span class="text-[8px] font-label-caps uppercase tracking-tighter">Envoy</span>
+</a>
+</nav>
+</body>
+</html>

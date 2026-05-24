@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Batalha Galáctica</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+overflow:hidden;
+background:#000814;
+font-family:Arial;
+}
+
+/* ESPAÇO */
+
+.space{
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(circle at center,#101d44 0%,#000 80%);
+overflow:hidden;
+}
+
+/* ESTRELAS */
+.star{
+position:absolute;
+background:white;
+border-radius:50%;
+animation:blink infinite alternate;
+}
+
+@keyframes blink{
+from{opacity:.2}
+to{
+opacity:1;
+transform:scale(1.8);
+}
+}
+
+/* BURACO NEGRO */
+
+.blackhole{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+width:260px;
+height:260px;
+border-radius:50%;
+background:black;
+box-shadow:
+0 0 150px #4d00ff,
+0 0 300px #00ffff;
+z-index:3;
+}
+
+.accretion{
+position:absolute;
+width:380px;
+height:380px;
+border-radius:50%;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+border:25px solid transparent;
+border-top:25px solid cyan;
+border-bottom:25px solid violet;
+animation:spin 4s linear infinite;
+}
+
+@keyframes spin{
+to{
+transform:translate(-50%,-50%) rotate(360deg);
+}
+}
+
+/* PLANETAS */
+
+.planet{
+position:absolute;
+border-radius:50%;
+box-shadow:
+inset -20px -20px 30px rgba(0,0,0,.5),
+0 0 50px rgba(255,255,255,.2);
+}
+
+.p1{
+width:130px;
+height:130px;
+top:15%;
+left:12%;
+background:
+radial-gradient(circle at 30% 30%,
+#66d9ff,#003cff);
+}
+
+.p2{
+width:110px;
+height:110px;
+right:12%;
+bottom:18%;
+background:
+radial-gradient(circle at 30% 30%,
+#ffcc66,#ff6600);
+}
+
+/* NAVES */
+
+.ship{
+position:absolute;
+width:90px;
+height:30px;
+z-index:10;
+}
+
+.body{
+position:absolute;
+width:60px;
+height:20px;
+left:20px;
+top:5px;
+background:linear-gradient(to right,#ddd,#666);
+border-radius:40px;
+}
+
+.fire{
+position:absolute;
+width:20px;
+height:6px;
+left:0;
+top:12px;
+background:orange;
+filter:blur(4px);
+animation:pulse .2s infinite;
+}
+
+@keyframes pulse{
+50%{
+transform:scaleX(2);
+background:yellow;
+}
+}
+
+.s1{
+top:70%;
+left:-100px;
+animation:fly1 14s linear infinite;
+}
+
+.s2{
+top:20%;
+left:-150px;
+animation:fly2 20s linear infinite;
+transform:scale(.7);
+}
+
+.s3{
+top:50%;
+left:-200px;
+animation:fly3 18s linear infinite;
+transform:scale(.8);
+}
+
+@keyframes fly1{
+to{
+left:120%;
+top:30%;
+}
+}
+
+@keyframes fly2{
+to{
+left:120%;
+top:65%;
+}
+}
+
+@keyframes fly3{
+to{
+left:120%;
+top:45%;
+}
+}
+
+/* LASERS */
+
+.laser{
+position:absolute;
+height:3px;
+background:red;
+box-shadow:0 0 15px red;
+animation:shoot linear infinite;
+z-index:9;
+}
+
+.l1{
+top:40%;
+left:-200px;
+width:220px;
+animation-duration:4s;
+}
+
+.l2{
+top:55%;
+left:-300px;
+width:260px;
+animation-duration:6s;
+}
+
+@keyframes shoot{
+to{
+left:120%;
+}
+}
+
+/* ASTEROIDES */
+
+.asteroid{
+position:absolute;
+background:#777;
+border-radius:50%;
+animation:rock linear infinite;
+}
+
+.a1{
+width:25px;
+height:25px;
+top:20%;
+left:-50px;
+animation-duration:12s;
+}
+
+.a2{
+width:18px;
+height:18px;
+top:70%;
+left:-70px;
+animation-duration:16s;
+}
+
+.a3{
+width:35px;
+height:35px;
+top:50%;
+left:-80px;
+animation-duration:10s;
+}
+
+@keyframes rock{
+to{
+left:120%;
+transform:rotate(600deg);
+}
+}
+
+/* EXPLOSÕES */
+
+.explosion{
+position:absolute;
+width:30px;
+height:30px;
+background:orange;
+border-radius:50%;
+box-shadow:0 0 50px yellow;
+animation:explode 2s infinite;
+}
+
+.e1{
+top:35%;
+left:60%;
+}
+
+.e2{
+top:55%;
+left:45%;
+animation-delay:1s;
+}
+
+@keyframes explode{
+
+0%{
+transform:scale(.3);
+opacity:1;
+}
+
+100%{
+transform:scale(3);
+opacity:0;
+}
+
+}
+
+/* PAINEL */
+
+.panel{
+position:absolute;
+left:40px;
+top:40px;
+width:340px;
+padding:30px;
+background:rgba(0,0,30,.65);
+backdrop-filter:blur(20px);
+border:1px solid cyan;
+border-radius:30px;
+z-index:30;
+box-shadow:0 0 40px rgba(0,255,255,.3);
+}
+
+.panel h1{
+color:cyan;
+margin-bottom:20px;
+font-size:32px;
+}
+
+.info{
+margin:15px 0;
+padding:12px;
+border-left:3px solid cyan;
+color:white;
+}
+
+button{
+margin-top:20px;
+padding:15px 35px;
+border:none;
+background:linear-gradient(45deg,#00ffff,#0044ff);
+border-radius:50px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* WARP */
+
+.warp{
+animation:warp .7s 5;
+}
+
+@keyframes warp{
+50%{
+filter:brightness(4);
+transform:scale(1.04);
+}
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.panel{
+width:90%;
+left:5%;
+}
+
+.blackhole{
+width:170px;
+height:170px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="space" id="space">
+
+<script>
+for(let i=0;i<250;i++){
+
+document.write(`
+<div class='star'
+style='
+width:${Math.random()*3}px;
+height:${Math.random()*3}px;
+left:${Math.random()*100}%;
+top:${Math.random()*100}%;
+animation-duration:${2+Math.random()*4}s'>
+</div>
+`);
+
+}
+</script>
+
+<div class="blackhole"></div>
+<div class="accretion"></div>
+
+<div class="planet p1"></div>
+<div class="planet p2"></div>
+
+<!-- FROTA -->
+<div class="ship s1">
+<div class="fire"></div>
+<div class="body"></div>
+</div>
+
+<div class="ship s2">
+<div class="fire"></div>
+<div class="body"></div>
+</div>
+
+<div class="ship s3">
+<div class="fire"></div>
+<div class="body"></div>
+</div>
+
+<!-- LASERS -->
+<div class="laser l1"></div>
+<div class="laser l2"></div>
+
+<!-- ASTEROIDES -->
+<div class="asteroid a1"></div>
+<div class="asteroid a2"></div>
+<div class="asteroid a3"></div>
+
+<!-- EXPLOSÕES -->
+<div class="explosion e1"></div>
+<div class="explosion e2"></div>
+
+<!-- HUD -->
+<div class="panel">
+
+<h1>BATALHA ORION</h1>
+
+<div class="info">
+Frota Aliada: 148 naves
+</div>
+
+<div class="info">
+Inimigos: 62 cruzadores
+</div>
+
+<div class="info">
+Buraco Negro: Instável
+</div>
+
+<button onclick="warp()">
+Ativar Hiperespaço
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+function warp(){
+
+let s=
+document.getElementById("space");
+
+s.classList.add("warp");
+
+setTimeout(()=>{
+s.classList.remove("warp");
+},3000);
+
+}
+
+</script>
+
+</body>
+</html>

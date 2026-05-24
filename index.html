@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galactic Armada</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- MENU LATERAL -->
+  <div class="sidebar">
+    <ul class="menu">
+
+      <li>
+        <a href="index.html">
+          <span>Home</span>
+        </a>
+      </li>
+
+      <!-- ITEM COM SUBMENU -->
+      <li class="has-sub">
+        <a href="assist/federação.html">
+          <span>Federação</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="assist/batalha.html">Batalha</a></li>
+          <li><a href="assist/sistema-orion.html">Sistema Orion</a></li>
+          <li><a href="assist/sistema-planetario.html">Sistema Planetário</a></li>
+        </ul>
+      </li>
+
+      <li class="has-sub">
+        <a href="#">
+          <span>Escudos</span>
+        </a>
+        <ul class="submenu">
+          <li><a href="#">Laser</a></li>
+          <li><a href="#">Explosões</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <a href="#">
+          <span>Buraco Negro</span>
+        </a>
+      </li>
+
+    </ul>
+  </div>
+
+  <!-- CENÁRIO ESPACIAL -->
+  <div class="space">
+
+    <div class="title">
+      <h1>GALACTIC ARMADA</h1>
+      <p>REAL SHIPS • BATTLE • BLACK HOLE</p>
+    </div>
+
+    <div class="nebula"></div>
+
+    <div class="planet p1"></div>
+    <div class="planet p2"></div>
+
+    <div class="planetExplosion"></div>
+
+    <div class="blackhole"></div>
+
+    <!-- STAR DESTROYER -->
+    <div class="destroyer">
+      <img src="IMG/nave-mae.png" alt="Destroyer">
+      <div class="engine"></div>
+      <div class="gun"></div>
+    </div>
+
+    <!-- X-WING -->
+    <div class="ship s1">
+      <img src="IMG/nave03.png" alt="X-Wing">
+    </div>
+
+    <!-- MILLENNIUM -->
+    <div class="ship s2">
+      <img src="IMG/nave01.png" alt="Millennium Falcon">
+    </div>
+
+    <!-- INIMIGOS -->
+    <div class="ship enemy e1">
+      <img src="IMG/nave-inimiga.png" alt="Enemy">
+    </div>
+
+    <div class="ship enemy e2">
+      <img src="IMG/nave-inimiga.png" alt="Enemy">
+    </div>
+
+    <!-- LASERS -->
+    <div class="laser l1"></div>
+    <div class="laser l2"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

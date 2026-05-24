@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Federação Planetária</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#050912;
+font-family:"Space Grotesk",sans-serif;
+color:white;
+overflow-x:hidden;
+}
+
+/* FUNDO ESTRELADO */
+body:before{
+content:"";
+position:fixed;
+width:100%;
+height:100%;
+background:
+radial-gradient(white 1px,transparent 1px),
+radial-gradient(#d4af37 1px,transparent 1px);
+background-size:90px 90px,140px 140px;
+animation:stars 60s linear infinite;
+opacity:.4;
+z-index:-2;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-800px);}
+}
+
+/* TOPO */
+header{
+padding:20px;
+border-bottom:1px solid #d4af37;
+display:flex;
+justify-content:space-between;
+color:#d4af37;
+font-size:12px;
+letter-spacing:2px;
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:60px 20px 30px;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:20px;
+}
+
+.hero p{
+max-width:600px;
+margin:auto;
+opacity:.8;
+}
+
+/* SISTEMA SOLAR */
+.solar{
+position:relative;
+height:500px;
+margin-top:50px;
+}
+
+/* sol */
+.sun{
+position:absolute;
+top:50%;
+left:50%;
+width:90px;
+height:90px;
+margin-left:-45px;
+margin-top:-45px;
+border-radius:50%;
+background:radial-gradient(circle,#ffd95c,#ff9900);
+box-shadow:0 0 50px #ffcc33;
+}
+
+/* orbitas */
+.orbit{
+position:absolute;
+top:50%;
+left:50%;
+border:1px solid rgba(212,175,55,.25);
+border-radius:50%;
+transform:translate(-50%,-50%);
+animation:spin linear infinite;
+}
+
+.orbit1{
+width:180px;
+height:180px;
+animation-duration:12s;
+}
+
+.orbit2{
+width:280px;
+height:280px;
+animation-duration:18s;
+}
+
+.orbit3{
+width:390px;
+height:390px;
+animation-duration:25s;
+}
+
+@keyframes spin{
+from{transform:translate(-50%,-50%) rotate(0);}
+to{transform:translate(-50%,-50%) rotate(360deg);}
+}
+
+.planet{
+position:absolute;
+top:-18px;
+left:50%;
+margin-left:-18px;
+width:36px;
+height:36px;
+border-radius:50%;
+}
+
+.blue{
+background:linear-gradient(#66d8ff,#1e70ff);
+box-shadow:0 0 20px cyan;
+}
+
+.red{
+background:linear-gradient(#ff8870,#ff3300);
+box-shadow:0 0 20px orange;
+}
+
+.purple{
+background:linear-gradient(#d787ff,#7127ff);
+box-shadow:0 0 20px violet;
+}
+
+/* CARDS */
+.section{
+padding:50px 25px;
+}
+
+.section h2{
+text-align:center;
+font-size:40px;
+margin-bottom:40px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(20,25,40,.7);
+border:1px solid #d4af37;
+padding:25px;
+box-shadow:0 0 20px rgba(212,175,55,.1);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(212,175,55,.3);
+}
+
+.card h3{
+color:#d4af37;
+margin-bottom:10px;
+}
+
+.card p{
+opacity:.8;
+line-height:1.6;
+}
+
+/* BOTÃO */
+.center{
+text-align:center;
+margin-top:40px;
+}
+
+button{
+background:transparent;
+border:1px solid #d4af37;
+color:#d4af37;
+padding:14px 30px;
+font-family:"Space Grotesk";
+cursor:pointer;
+transition:.3s;
+}
+
+button:hover{
+background:#d4af37;
+color:black;
+}
+
+/* RODAPÉ */
+footer{
+padding:40px;
+text-align:center;
+border-top:1px solid #d4af37;
+margin-top:50px;
+font-size:12px;
+color:#888;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+✦ INTERGALACTIC FEDERATION
+☉
+</header>
+
+
+<section class="hero">
+<h1>Sistema Planetário</h1>
+
+<p>
+Mapa interativo dos mundos da Federação Galáctica e conselhos estelares.
+</p>
+</section>
+
+
+<section class="solar">
+
+<div class="sun"></div>
+
+<div class="orbit orbit1">
+<div class="planet blue"></div>
+</div>
+
+<div class="orbit orbit2">
+<div class="planet red"></div>
+</div>
+
+<div class="orbit orbit3">
+<div class="planet purple"></div>
+</div>
+
+</section>
+
+
+<section class="section">
+
+<h2>Planetas Registrados</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Terra Prime</h3>
+<p>Mundo central da federação. Centro diplomático.</p>
+</div>
+
+<div class="card">
+<h3>Zyphor</h3>
+<p>Planeta tecnológico com inteligência neural.</p>
+</div>
+
+<div class="card">
+<h3>Arcturus IX</h3>
+<p>Base científica e pesquisa temporal.</p>
+</div>
+
+<div class="card">
+<h3>Nova Sirius</h3>
+<p>Planeta oceânico de profetas estelares.</p>
+</div>
+
+</div>
+
+<div class="center">
+<button onclick="alert('Abrindo mapa galáctico...')">
+Explorar Galáxia
+</button>
+</div>
+
+</section>
+
+<footer>
+© 3024 Federação Planetária Intergaláctica
+</footer>
+
+</body>
+</html>
